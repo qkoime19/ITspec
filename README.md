@@ -704,6 +704,14 @@ Update-Database
 
 Миграцията `20261021051350_InitialCreate` е в `Model/Data/Migrations`. В `Up` има `CreateTable` за 6-те таблици, `CreateIndex` за UNIQUE индексите и `CheckConstraint` за CHECK-овете; `Down` трие таблиците в обратен ред. `__EFMigrationsHistory` помни кои миграции са приложени. В Development `Program.cs` вика `MigrateAsync()` при старт — същото като `Update-Database`.
 
+### Диаграма на базата (SSMS)
+
+След `Update-Database` диаграмата е начертана в SSMS от истинската база: **ITspec → Database Diagrams → New Database Diagram**, добавени са и 6-те таблици.
+
+![Диаграма на базата от SSMS](docs/07-database-diagram.png)
+
+Сравнение с ER диаграмата от стъпка 2: таблиците, първичните ключове и шестте връзки съвпадат (в SSMS се виждат 7 линии, защото N:M връзката е два външни ключа) — 1:N от Users към SupportRequests и Offers, от DeviceTypes към SupportRequests, от SupportRequests към Offers; N:M Users ↔ DeviceTypes през TechnicianDeviceTypes (съставен ключ); 1:0..1 SupportRequests → Reviews (уникален SupportRequestId). Изгледите, процедурите и табличният тип не се виждат в диаграмата, защото не са таблици — те идват от миграцията SqlObjects (стъпка 8).
+
 ### Решения
 
 - AI предложи `DeleteBehavior.Cascade` за офертите на заявка → **отхвърлих**: прекратена заявка трябва да пази офертите си; освен това Cascade по два пътя дава „multiple cascade paths“.
