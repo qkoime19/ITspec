@@ -706,7 +706,7 @@ Update-Database
 
 ### Диаграма на базата (SSMS)
 
-След `Update-Database` диаграмата е начертана в SSMS от истинската база: **ITspec → Database Diagrams → New Database Diagram**, добавени са и 6-те таблици.
+След `Update-Database` диаграмата е начертана в SSMS от истинската база: **ITspec → Database Diagrams → New Database Diagram**, добавени са 6-те таблици на модела и служебната `__EFMigrationsHistory` (тя пази кои миграции са приложени).
 
 ![Диаграма на базата от SSMS](docs/07-database-diagram.png)
 
